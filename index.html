@@ -1,0 +1,602 @@
+# index.html (website tĩnh)
+cat > "$ROOT/index.html" <<'EOF' <!doctype html>
+    <html lang="vi" data-title="Giáo trình Arduino từ Cơ bản đến Ứng Dụng">
+
+    <head>
+        <meta charset="utf-8" />
+        <title>Giáo trình Arduino từ Cơ bản đến Ứng Dụng - Long Nguyễn</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+            rel="stylesheet">
+        <style>
+            :root {
+                --bg: #ffffff;
+                --text: #0f172a;
+                --muted: #475569;
+                --border: #e2e8f0;
+                --card: #f8fafc;
+                --accent: #2563eb;
+                --accent-ink: #0b4bdb;
+                --code-bg: #0b1220;
+                --code-ink: #e6edf3;
+                --soft: #eef2ff;
+                --ok: #eafff4;
+                --warn: #fff7ed;
+                --note: #eff6ff;
+                --danger: #fff1f2;
+                --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 8px 24px rgba(0, 0, 0, .06);
+                --radius: 12px;
+                --container: 940px;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --bg: #0b1220;
+                    --text: #f1f5f9;
+                    --muted: #94a3b8;
+                    --border: #1f2937;
+                    --card: #0f172a;
+                    --accent: #60a5fa;
+                    --accent-ink: #90c2ff;
+                    --code-bg: #050a16;
+                    --code-ink: #e6edf3;
+                    --soft: #1c2745;
+                    --ok: #0e2a1a;
+                    --warn: #2a1f0e;
+                    --note: #10233e;
+                    --danger: #2a1315;
+                    --shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 8px 24px rgba(0, 0, 0, .35);
+                }
+            }
+
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+                background: var(--bg);
+                color: var(--text)
+            }
+
+            body {
+                font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+                line-height: 1.65;
+                font-size: 16px
+            }
+
+            .container {
+                max-width: var(--container);
+                margin: 0 auto;
+                padding: 0 20px
+            }
+
+            a {
+                color: var(--accent);
+                text-decoration: none
+            }
+
+            a:hover {
+                text-decoration: underline
+            }
+
+            h1,
+            h2,
+            h3,
+            h4 {
+                line-height: 1.25;
+                margin: 1.6rem 0 .6rem
+            }
+
+            h1 {
+                font-size: 2.1rem
+            }
+
+            h2 {
+                font-size: 1.6rem;
+                padding-bottom: .3rem;
+                border-bottom: 2px solid var(--border)
+            }
+
+            h3 {
+                font-size: 1.25rem
+            }
+
+            .muted {
+                color: var(--muted)
+            }
+
+            .hero {
+                background: radial-gradient(1200px 400px at 10% -20%, #79a2ff22, transparent 60%), radial-gradient(800px 300px at 90% 0%, #26ffd822, transparent 60%), linear-gradient(180deg, #f8fbff, #ffffff);
+                border-bottom: 1px solid var(--border)
+            }
+
+            @media (prefers-color-scheme: dark) {
+                .hero {
+                    background: radial-gradient(1200px 400px at 10% -20%, #79a2ff18, transparent 60%), radial-gradient(900px 360px at 90% 0%, #26ffd818, transparent 60%), linear-gradient(180deg, #0b1220, #0b1220)
+                }
+            }
+
+            .hero-inner {
+                padding: 48px 0 32px
+            }
+
+            .title {
+                font-size: 2.4rem;
+                font-weight: 800;
+                letter-spacing: -.01em;
+                margin: 0 0 .5rem
+            }
+
+            .subtitle {
+                color: var(--muted);
+                margin: 0
+            }
+
+            .toc {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                box-shadow: var(--shadow);
+                padding: 16px;
+                margin: 22px 0
+            }
+
+            .toc strong {
+                display: block;
+                margin-bottom: 8px
+            }
+
+            .toc ol {
+                margin: .2rem 0 .2rem 1.2rem;
+                padding: 0
+            }
+
+            .toc li {
+                margin: .15rem 0
+            }
+
+            .box {
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 14px 16px;
+                background: var(--card);
+                box-shadow: var(--shadow);
+                margin: 14px 0
+            }
+
+            .note {
+                background: var(--note)
+            }
+
+            .ok {
+                background: var(--ok)
+            }
+
+            .warn {
+                background: var(--warn)
+            }
+
+            .danger {
+                background: var(--danger)
+            }
+
+            .soft {
+                background: var(--soft)
+            }
+
+            .parts {
+                background: linear-gradient(180deg, #0f172a, #0b1220);
+                color: #fff;
+                border-color: #0b1220
+            }
+
+            .parts a {
+                color: #e2e8f0
+            }
+
+            pre {
+                background: var(--code-bg);
+                color: var(--code-ink);
+                border-radius: 12px;
+                border: 1px solid var(--border);
+                padding: 14px 16px;
+                overflow: auto;
+                box-shadow: var(--shadow);
+                margin: 16px 0
+            }
+
+            code {
+                font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+                font-size: .92rem
+            }
+
+            hr {
+                border: 0;
+                border-top: 1px solid var(--border);
+                margin: 28px 0
+            }
+
+            .section {
+                padding: 10px 0
+            }
+
+            .pagebreak {
+                page-break-before: always
+            }
+
+            @media print {
+                .toc {
+                    break-inside: avoid
+                }
+
+                h2 {
+                    break-before: page
+                }
+
+                .hero {
+                    break-after: page
+                }
+
+                a {
+                    color: inherit;
+                    text-decoration: none
+                }
+
+                body {
+                    print-color-adjust: exact;
+                    -webkit-print-color-adjust: exact
+                }
+            }
+
+            .mini-toc {
+                position: sticky;
+                top: 12px;
+                float: right;
+                margin-left: 18px;
+                width: 260px;
+                max-height: 75vh;
+                overflow: auto;
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 12px;
+                box-shadow: var(--shadow)
+            }
+
+            .mini-toc h4 {
+                margin: .2rem 0 .4rem;
+                font-size: .95rem
+            }
+
+            .mini-toc a {
+                display: block;
+                padding: 4px 6px;
+                border-radius: 8px
+            }
+
+            .mini-toc a:hover {
+                background: rgba(37, 99, 235, .08)
+            }
+
+            @media (max-width:1100px) {
+                .mini-toc {
+                    display: none
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <header class="hero">
+            <div class="container hero-inner">
+                <h1 class="title">Giáo trình Arduino từ Cơ bản đến Ứng Dụng</h1>
+                <p class="subtitle">Tác giả: Long Nguyễn · Giấy phép: CC BY 4.0</p>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="toc">
+                <strong>Mục lục</strong>
+                <ol>
+                    <li><a href="#loi-noi-dau">Lời nói đầu</a></li>
+                    <li><a href="#nen-tang">Phần 1: Kiến thức nền tảng</a></li>
+                    <li><a href="#lap-trinh">Phần 2: Lập trình cơ bản</a></li>
+                    <li><a href="#thuc-hanh">Phần 3: Thực hành cơ bản (có mô phỏng)</a></li>
+                    <li><a href="#nang-cao">Phần 4: Nâng cao</a></li>
+                    <li><a href="#du-an">Phần 5: Dự án thực tế</a></li>
+                    <li><a href="#phu-luc">Phụ lục</a></li>
+                    <li><a href="#tai-lieu">Tài liệu tham khảo</a></li>
+                </ol>
+            </div>
+
+            <aside class="mini-toc">
+                <h4>Mục lục nhanh</h4>
+                <a href="#nen-tang">Nền tảng</a>
+                <a href="#lap-trinh">Lập trình</a>
+                <a href="#thuc-hanh">Thực hành</a>
+                <a href="#nang-cao">Nâng cao</a>
+                <a href="#du-an">Dự án</a>
+                <a href="#phu-luc">Phụ lục</a>
+            </aside>
+
+            <section id="loi-noi-dau" class="section">
+                <h2>Lời nói đầu</h2>
+                <div class="box soft">
+                    Giáo trình đi từ nền tảng → lập trình → thực hành → nâng cao → dự án. Mỗi bài có mục tiêu, linh
+                    kiện, mô phỏng (Wokwi và hướng dẫn tái tạo Tinkercad), mã mẫu và kiểm chứng nhanh.
+                    Cách tiếp cận: <em>simulation-first</em>, <em>safety-first</em>, <em>measure-first</em>.
+                </div>
+            </section>
+
+            <section id="nen-tang" class="section">
+                <h2>Phần 1: Kiến thức nền tảng</h2>
+                <h3>1.1 Arduino và vi điều khiển</h3>
+                <ul>
+                    <li>Uno/Nano: ATmega328P, 16 MHz, 32 KB Flash, 2 KB SRAM, 1 KB EEPROM</li>
+                    <li>Chân: D0–D13 (PWM: 3,5,6,9,10,11); A0–A5 (ADC 10-bit); UART (D0/D1); I2C (A4/A5); SPI (D10–D13)
+                    </li>
+                    <li>Nguồn: 5V USB (tách nguồn khi dùng động cơ/servo; GND chung)</li>
+                </ul>
+                <div class="box note">
+                    <strong>Nguồn quốc tế:</strong> <a href="https://www.arduino.cc/education" target="_blank"
+                        rel="noopener">Arduino Education</a>
+                </div>
+
+                <h3>1.2 Linh kiện cơ bản</h3>
+                <ul>
+                    <li>Điện trở: hạn dòng LED; bộ chia áp 5V → 3.3V (RX module 3.3V)</li>
+                    <li>LED: Vf ≈ 2V (đỏ), ≈ 3V (xanh/dương); dòng 5–10 mA</li>
+                    <li>Nút nhấn: dùng INPUT_PULLUP; debounce phần mềm</li>
+                    <li>LM35: 10 mV/°C (mô phỏng Tinkercad dùng potentiometer)</li>
+                    <li>LCD 16x2: mô phỏng 4-bit; phần cứng thật: LCD I2C (PCF8574)</li>
+                    <li>Động cơ DC + L298N; Servo SG90</li>
+                </ul>
+                <div class="box note">
+                    <strong>Nguồn quốc tế:</strong> <a href="https://learn.sparkfun.com" target="_blank">SparkFun
+                        Tutorials</a>, <a href="https://learn.adafruit.com" target="_blank">Adafruit Learning</a>
+                </div>
+
+                <h3>1.3 Cài đặt Arduino IDE</h3>
+                <ul>
+                    <li>Tải từ <a href="https://www.arduino.cc/en/software" target="_blank">arduino.cc</a>; cài CH340
+                        nếu Nano clone</li>
+                    <li>Kiểm tra ví dụ Blink; mở Serial Monitor</li>
+                </ul>
+            </section>
+
+            <section id="lap-trinh" class="section pagebreak">
+                <h2>Phần 2: Lập trình cơ bản</h2>
+                <h3>2.1 Cấu trúc sketch</h3>
+                <pre><code>void setup(){ /* chạy 1 lần */ }
+void loop(){  /* lặp vô hạn */ }</code></pre>
+
+                <h3>2.2 GPIO, ADC, PWM, Serial</h3>
+                <ul>
+                    <li>pinMode, digitalWrite/Read, analogRead (0..1023), analogWrite (0..255 PWM)</li>
+                    <li>Serial.begin(9600), print/println</li>
+                </ul>
+
+                <h3>2.3 Không chặn với millis()</h3>
+                <pre><code>const int ledPin=7; bool st=false; unsigned long t0=0; const unsigned long T=300;
+void setup(){ pinMode(ledPin, OUTPUT); }
+void loop(){
+  unsigned long now=millis();
+  if(now-t0&gt;=T){ t0=now; st=!st; digitalWrite(ledPin, st); }
+}</code></pre>
+                <div class="box note">
+                    <strong>Nguồn:</strong> <a href="https://www.arduino.cc/reference/en/" target="_blank">Arduino
+                        Reference</a>
+                </div>
+            </section>
+
+            <section id="thuc-hanh" class="section pagebreak">
+                <h2>Phần 3: Thực hành cơ bản</h2>
+                <p class="muted">Mỗi bài gồm: Mục tiêu – Linh kiện – Mô phỏng – Lắp mạch thật – Mã – Kiểm chứng.</p>
+
+                <h3>Bài 1: Blink</h3>
+                <div class="box parts"><strong>Linh kiện:</strong> LED, R 220Ω, breadboard; gợi ý D7. &nbsp;|&nbsp; <a
+                        href="https://www.tinkercad.com/circuits" target="_blank">Tinkercad</a></div>
+                <div class="box soft">
+                    <strong>Mô phỏng:</strong> Uno + LED + R 220Ω → D7 → R → LED (Anode), LED (Cathode) → GND; dán mã
+                    Blink → Play.
+                </div>
+                <pre><code>const int ledPin=7;
+void setup(){ pinMode(ledPin, OUTPUT); }
+void loop(){ digitalWrite(ledPin,HIGH); delay(500); digitalWrite(ledPin,LOW); delay(500); }</code></pre>
+                <div class="box ok"><strong>Kiểm chứng:</strong> đèn nháy 0.5s; đổi delay → nhịp đổi tương ứng.</div>
+
+                <h3>Bài 2: Nhấp nháy không chặn (millis)</h3>
+                <div class="box parts"><strong>Linh kiện:</strong> thêm LED2 (D8) + R 220Ω</div>
+                <div class="box soft"><strong>Mô phỏng:</strong> 2 LED D7/D8, chu kỳ 300ms và 700ms.</div>
+                <pre><code>const int led1=7, led2=8;
+bool s1=false,s2=false; unsigned long t1=0,t2=0;
+const unsigned long P1=300,P2=700;
+void setup(){ pinMode(led1,OUTPUT); pinMode(led2,OUTPUT); }
+void loop(){
+  unsigned long now=millis();
+  if(now-t1&gt;=P1){ t1=now; s1=!s1; digitalWrite(led1,s1); }
+  if(now-t2&gt;=P2){ t2=now; s2=!s2; digitalWrite(led2,s2); }
+}</code></pre>
+
+                <h3>Bài 3: Nút nhấn – debounce – toggle LED</h3>
+                <div class="box parts"><strong>Linh kiện:</strong> Nút (GND–D2), LED D7, R 220Ω</div>
+                <div class="box soft"><strong>Mô phỏng:</strong> Nút D2–GND; dùng INPUT_PULLUP; thử giữ để thấy chống
+                    dội.</div>
+                <pre><code>const int btnPin=2, ledPin=7;
+bool st=false; unsigned long tDeb=0;
+const unsigned long debounceMs=30;
+void setup(){ pinMode(btnPin, INPUT_PULLUP); pinMode(ledPin, OUTPUT); }
+void loop(){
+  static int last=HIGH; int r=digitalRead(btnPin);
+  if(r!=last){ tDeb=millis(); last=r; }
+  if(millis()-tDeb&gt;debounceMs && r==LOW){
+    st=!st; digitalWrite(ledPin,st);
+    while(digitalRead(btnPin)==LOW){} // bản đơn giản
+  }
+}</code></pre>
+
+                <h3>Bài 4: Analog – mô phỏng LM35 bằng potentiometer</h3>
+                <div class="box parts"><strong>Linh kiện:</strong> Thực tế LM35 (A0). Mô phỏng: potentiometer A0.</div>
+                <div class="box soft"><strong>Mô phỏng:</strong> Pot: 5V, GND, wiper→A0; xoay núm xem raw/điện áp.</div>
+                <pre><code>const int aPin=A0; float Vref=5.00;
+void setup(){ Serial.begin(9600); }
+void loop(){
+  int raw=analogRead(aPin);
+  float v=raw*Vref/1023.0;
+  Serial.print("raw="); Serial.print(raw);
+  Serial.print("  V="); Serial.println(v,3);
+  delay(300);
+}</code></pre>
+
+                <h3>Bài 5: LCD 16x2 (mô phỏng 4-bit)</h3>
+                <div class="box parts"><strong>Linh kiện:</strong> LCD 16x2 (mô phỏng 4-bit); phần cứng thật: LCD I2C
+                    1602 (PCF8574)</div>
+                <div class="box soft"><strong>Mô phỏng:</strong> RS=12, E=11, D4..D7=5,4,3,2; V0 chỉnh tương phản.</div>
+                <pre><code>#include &lt;LiquidCrystal.h&gt;
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+void setup(){ lcd.begin(16,2); }
+void loop(){ lcd.setCursor(0,0); lcd.print("Hello LCD 4-bit"); delay(500); }</code></pre>
+            </section>
+
+            <section id="nang-cao" class="section pagebreak">
+                <h2>Phần 4: Nâng cao</h2>
+                <h3>Động cơ DC + L298N</h3>
+                <div class="box warn"><strong>Nguồn:</strong> Tách nguồn động cơ (7–12V) và Arduino; GND chung; tụ
+                    100–470µF gần driver.</div>
+                <pre><code>const int in1Pin=8, in2Pin=9, enaPin=10;
+void setup(){ pinMode(in1Pin,OUTPUT); pinMode(in2Pin,OUTPUT); pinMode(enaPin,OUTPUT); }
+void go(int sp){ // -255..255
+  if(sp&gt;=0){ digitalWrite(in1Pin,HIGH); digitalWrite(in2Pin,LOW);  analogWrite(enaPin,sp); }
+  else     { digitalWrite(in1Pin,LOW);  digitalWrite(in2Pin,HIGH); analogWrite(enaPin,-sp); }
+}
+void loop(){ go(200); delay(2000); go(0); delay(500); go(-180); delay(2000); }</code></pre>
+
+                <h3>Servo SG90</h3>
+                <div class="box warn"><strong>Nguồn:</strong> Nhiều servo cần nguồn 5V riêng; GND chung.</div>
+                <pre><code>#include &lt;Servo.h&gt;
+Servo s;
+void setup(){ s.attach(3); }
+void loop(){
+  for(int p=0;p&lt;=180;p+=3){ s.write(p); delay(15); }
+  for(int p=180;p&gt;=0;p-=3){ s.write(p); delay(15); }
+}</code></pre>
+
+                <h3>Bluetooth HC-05 (Serial)</h3>
+                <div class="box warn"><strong>Mức logic:</strong> RX HC-05 là 3.3V → dùng bộ chia áp từ TX Arduino.
+                </div>
+                <pre><code>#include &lt;SoftwareSerial.h&gt;
+SoftwareSerial bt(2,3); const int ledPin=7;
+void setup(){ pinMode(ledPin,OUTPUT); bt.begin(9600); }
+void loop(){ if(bt.available()){ char c=bt.read(); if(c=='1') digitalWrite(ledPin,HIGH); if(c=='0') digitalWrite(ledPin,LOW); } }</code></pre>
+
+                <h3>ESP8266 (AT) – HTTP GET</h3>
+                <div class="box warn"><strong>Nguồn & mức:</strong> 3.3V ≥ 300–500 mA; RX 3.3V; GND chung.</div>
+                <pre><code>#include &lt;SoftwareSerial.h&gt;
+SoftwareSerial esp(2,3);
+void sendAT(const char* cmd, uint16_t wait=1200){
+  esp.println(cmd); delay(wait);
+  while(esp.available()) Serial.write(esp.read());
+}
+void setup(){
+  Serial.begin(9600); esp.begin(115200);
+  sendAT("AT"); sendAT("AT+CWMODE=1");
+  sendAT("AT+CWJAP(\"SSID\",\"PASSWORD\")");
+  sendAT("AT+CIPSTART(\"TCP\",\"api.thingspeak.com\",80)");
+  String req="GET /update?api_key=YOUR_KEY&field1=25\\r\\n";
+  String len="AT+CIPSEND="+String(req.length()+2);
+  sendAT(len.c_str(), 500); esp.print(req); esp.print("\\r\\n"); delay(2000);
+  sendAT("AT+CIPCLOSE", 500);
+}
+void loop(){}</code></pre>
+            </section>
+
+            <section id="du-an" class="section pagebreak">
+                <h2>Phần 5: Dự án thực tế</h2>
+                <h3>Đèn giao thông (FSM, không chặn)</h3>
+                <pre><code>enum St{RED,GREEN,YELLOW}; St st=RED; unsigned long t0;
+const int ledR=4, ledY=5, ledG=6, btnPin=2;
+const unsigned long TR=5000, TG=5000, TY=2000;
+void setLights(){ digitalWrite(ledR, st==RED); digitalWrite(ledY, st==YELLOW); digitalWrite(ledG, st==GREEN); }
+void next(){ st=(st==RED)?GREEN:(st==GREEN)?YELLOW:RED; t0=millis(); setLights(); }
+void setup(){ pinMode(ledR,OUTPUT); pinMode(ledY,OUTPUT); pinMode(ledG,OUTPUT); pinMode(btnPin,INPUT_PULLUP); t0=millis(); setLights(); }
+void loop(){
+  unsigned long now=millis();
+  if(st==RED && now-t0&gt;=TR) next();
+  if(st==GREEN && now-t0&gt;=TG) next();
+  if(st==YELLOW && now-t0&gt;=TY) next();
+  static bool last=HIGH; bool r=digitalRead(btnPin);
+  if(r==LOW && last==HIGH && st==GREEN && (now-t0)&gt;2000){ t0 = now - (TG-2000); }
+  last=r;
+}</code></pre>
+
+                <h3>Cảnh báo nhiệt (LM35 + LCD + hysteresis)</h3>
+                <pre><code>bool fanOn=false; const float TH_ON=35.0, TH_OFF=33.0;
+void controlFan(float t){
+  if(!fanOn && t&gt;=TH_ON){ fanOn=true; /* bật quạt */ }
+  if(fanOn  && t&lt;=TH_OFF){ fanOn=false; /* tắt quạt */ }
+}</code></pre>
+
+                <h3>Nhà thông minh mini (Relay + BT)</h3>
+                <pre><code>#include &lt;SoftwareSerial.h&gt;
+SoftwareSerial bt(2,3);
+bool autoMode=false; const int relayPin=8;
+void setup(){ pinMode(relayPin,OUTPUT); bt.begin(9600); }
+void loop(){
+  if(bt.available()){
+    String s=bt.readStringUntil('\n'); s.trim();
+    if(s=="ON1") digitalWrite(relayPin,HIGH);
+    else if(s=="OFF1") digitalWrite(relayPin,LOW);
+    else if(s=="MODE:A") autoMode=true;
+    else if(s=="MODE:M") autoMode=false;
+  }
+  if(autoMode){ /* đọc cảm biến & điều khiển theo ngưỡng... */ }
+}</code></pre>
+            </section>
+
+            <section id="phu-luc" class="section pagebreak">
+                <h2>Phụ lục: BOM, kiểm thử, style</h2>
+                <h3>BOM tối thiểu</h3>
+                <ul>
+                    <li>Uno/Nano, cáp USB; breadboard, dây dupont</li>
+                    <li>R: 220Ω, 1kΩ, 10kΩ; LED; nút nhấn; biến trở 10k</li>
+                    <li>LM35; LCD 1602 I2C (PCF8574); HC-SR04; HC-05; ESP8266-01/NodeMCU</li>
+                    <li>L298N; 2 DC motor; Servo SG90; Relay 1 kênh (optocoupler); buzzer</li>
+                    <li>Nguồn 5V/2A; tụ 100 nF (decoupling), 100–470 µF (bulk)</li>
+                </ul>
+                <h3>Checklist an toàn</h3>
+                <ul>
+                    <li>GND chung; RX module 3.3V (chia áp); tách nguồn động cơ/servo; tụ gần driver; dây gọn, ngắn.
+                    </li>
+                </ul>
+                <h3>Style code</h3>
+                <ul>
+                    <li>Hằng UPPER_CASE; biến/hàm lowerCamelCase; enum PascalCase</li>
+                    <li>Tránh delay() trong logic; ưu tiên millis() + FSM</li>
+                </ul>
+            </section>
+
+            <section id="tai-lieu" class="section pagebreak">
+                <h2>Tài liệu tham khảo</h2>
+                <ul>
+                    <li><a href="https://www.arduino.cc/education" target="_blank">Arduino Education</a></li>
+                    <li><a href="https://www.arduino.cc/reference/en/" target="_blank">Arduino Reference</a></li>
+                    <li><a href="https://learn.adafruit.com" target="_blank">Adafruit Learning System</a></li>
+                    <li><a href="https://learn.sparkfun.com" target="_blank">SparkFun Tutorials</a></li>
+                    <li><a href="https://www.tinkercad.com/circuits" target="_blank">Tinkercad Circuits</a></li>
+                    <li><a href="https://www.st.com/resource/en/datasheet/l298.pdf" target="_blank">ST L298N
+                            Datasheet</a></li>
+                    <li><a href="https://www.ti.com/lit/ds/symlink/lm35.pdf" target="_blank">TI LM35 Datasheet</a></li>
+                    <li><a href="https://www.nxp.com/docs/en/data-sheet/PCF8574_PCF8574A.pdf" target="_blank">NXP
+                            PCF8574</a></li>
+                    <li><a href="https://www.espressif.com/en/support/documents/technical-documents"
+                            target="_blank">Espressif AT Docs</a></li>
+                </ul>
+                <hr />
+                <p class="muted">Mẹo xuất PDF: mở trang này → Ctrl/Cmd+P → Save as PDF → bật “Background graphics”.</p>
+            </section>
+        </main>
+    </body>
+
+    </html>
+    EOF
